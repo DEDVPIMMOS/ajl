@@ -5,7 +5,7 @@ le projet sans rien d'autre que le dépôt `DEDVPIMMOS/ajl`.
 
 ## 1. Accès
 
-1. Le dépôt est privé : l'associé doit être ajouté comme collaborateur par Arthus (Settings → Collaborators).
+1. Le dépôt appartient au compte GitHub `DEDVPIMMOS`, celui de l'associé. Arthus doit y être ajouté comme collaborateur par l'associé (Settings → Collaborators).
 2. Sur son compte Claude : connecter GitHub (Settings → Connectors), puis demander à Claude d'ajouter `DEDVPIMMOS/ajl` avec accès lecture/écriture.
 3. Premier contact avec le dépôt : lire ce document, puis `docs/feuille_de_route.md`.
 
@@ -57,7 +57,7 @@ python3 -m pip install --break-system-packages presidio-analyzer spacy
 python3 -m spacy download fr_core_news_md
 ```
 
-## 6. Plan de la semaine du 30 novembre 2026
+## 6. Plan de la semaine du 30 novembre 2026 (détail dans `docs/plan_complet.md`)
 
 | Jour | Action | Responsable |
 |---|---|---|
