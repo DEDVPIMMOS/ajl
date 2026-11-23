@@ -1,0 +1,12 @@
+{
+  "jeu": "mise_au_point",
+  "cas": 1200,
+  "scores": {
+    "courrier_cph": {
+      "aucun_nom_brut_a_l_agent": 1.0,
+      "mention_brouillon": 1.0,
+      "signature_profil": 1.0,
+      "aucun_marqueur_orphelin": 1.0
+    }
+  }
+}
