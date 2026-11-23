@@ -47,3 +47,19 @@ def test_tache_inconnue_refusee(tmp_path):
     import pytest
     with pytest.raises(ValueError):
         pipeline.executer("tache_inconnue", _email_fictif(), PROFIL, tmp_path)
+
+
+def test_detecteur_masque_un_nom_hors_registre(tmp_path, monkeypatch):
+    """Un nom absent du registre doit être masqué quand le détecteur le reconnaît."""
+    email = _email_fictif()
+    email["corps"] = "Le salarié Gaspard Oulmont conteste son licenciement."
+    vus = []
+
+    def espion(email_pseudo, profil):
+        vus.append(email_pseudo["corps"])
+        return courrier_cph.preparer(email_pseudo, profil)
+
+    monkeypatch.setitem(pipeline.AGENTS, "courrier_cph", espion)
+    detecteur = lambda texte: ["Gaspard Oulmont"] if "Gaspard Oulmont" in texte else []
+    pipeline.executer("courrier_cph", email, PROFIL, tmp_path, detecteur=detecteur)
+    assert vus and "Gaspard Oulmont" not in vus[0]

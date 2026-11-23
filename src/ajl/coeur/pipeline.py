@@ -8,6 +8,15 @@ from pathlib import Path
 from ajl.adaptateurs.destination_brouillon import DestinationBrouillon
 from ajl.agents import courrier_cph
 from ajl.coeur.pseudonymisation import pseudonymiser
+
+
+def _detecteur_par_defaut():
+    """Presidio si installé, sinon None : le registre seul sert alors."""
+    try:
+        from ajl.coeur.detection_noms import detecter_noms
+        return detecter_noms
+    except ImportError:
+        return None
 from ajl.coeur.reinsertion import reinserer
 
 AGENTS = {
@@ -15,7 +24,14 @@ AGENTS = {
 }
 
 
-def executer(tache_id: str, email: dict, profil: dict, sortie: Path, registre: list[str] | None = None) -> Path:
+def executer(
+    tache_id: str,
+    email: dict,
+    profil: dict,
+    sortie: Path,
+    registre: list[str] | None = None,
+    detecteur=_detecteur_par_defaut(),
+) -> Path:
     if tache_id not in AGENTS:
         raise ValueError(f"Tâche non implémentée : {tache_id}")
 
@@ -26,7 +42,7 @@ def executer(tache_id: str, email: dict, profil: dict, sortie: Path, registre: l
     email_pseudo = dict(email)
     for champ in champs:
         if champ in email:
-            email_pseudo[champ], _ = pseudonymiser(email[champ], registre, table)
+            email_pseudo[champ], _ = pseudonymiser(email[champ], registre, table, detecteur=detecteur)
 
     # 2. Agent : produit un brouillon avec des marqueurs.
     brouillon_pseudo = AGENTS[tache_id](email_pseudo, profil)
