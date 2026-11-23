@@ -20,7 +20,7 @@ Tu reprends le projet AJL (employé numérique pour cabinets d'avocats) à parti
 - Le produit est un employé numérique qui prépare des brouillons de courriers et de pièces pour des avocats.
 - Il travaille côté employeur uniquement, jamais côté salarié.
 - Il ne sort rien du poste sans pseudonymisation préalable.
-- Il ne envoie ni ne supprime jamais rien : il produit des brouillons, validés par l'avocat.
+- Il n'envoie ni ne supprime jamais rien : il produit des brouillons, validés par l'avocat.
 - Le registre des noms vient du profil du dossier, jamais du code.
 - Le cabinet fictif sert à tout tester avant le cabinet réel.
 
