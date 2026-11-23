@@ -17,8 +17,8 @@ pas pour une simulation jetable. Statut mis à jour à chaque livraison.
 |---|---|---|
 | 1.1 | Pseudonymisation : registre + regex + détecteur Presidio optionnel | Fait (`c5a53c1`) |
 | 1.2 | Pipeline bout en bout sur le cabinet fictif, un agent | Fait (`c5a53c1`) |
-| 1.3 | Harnais d'évaluation : N cas générés, score automatique par agent | À faire |
-| 1.4 | Agents de la liste de douleur, un par un, chacun avec son score | À faire |
+| 1.3 | Harnais d'évaluation : cas générés, score automatique par agent, jeu de contrôle réservé, références commitées | Fait (`0f4c70d`) |
+| 1.4 | Agents de la liste de douleur, un par un, chacun avec son score | En cours (courrier_cph seul) |
 
 Ordre des agents (liste de douleur d'Olivia) :
 1. courrier_cph (gabarit fait, à scorer)
@@ -32,6 +32,10 @@ Ordre des agents (liste de douleur d'Olivia) :
 Critère de sortie de phase : chaque agent atteint 100 % sur les contrôles
 automatiques (aucun nom brut, marqueurs complets, mention brouillon, formule et
 signature du profil) sur au moins 1 000 cas générés.
+
+Repos étudiés pour cette phase : `rag-copropriete` (jeu de contrôle, comparaison à la
+référence), `Document-Creation` (validation des marqueurs, à lire), `legal-skills-france`
+(propagation d'une entité dans tout le document, à lire avant la phase 1.4).
 
 ## Phase 2 — Corpus juridique (Mac d'Arthus, puis dépôt)
 
