@@ -1,0 +1,8 @@
+# Avocat fictif. Données inventées.
+id: avocat_affaires_fictif
+nom: Avocat Fictif Affaires
+specialite: droit_des_affaires
+formule_appel: "Maître,"
+signature: "Avocat Fictif Affaires / Avocat associé"
+ton: formel
+modeles: [modele_courrier_cph.docx]

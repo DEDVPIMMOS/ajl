@@ -1,0 +1,74 @@
+# Inventaire des tâches. Source : audit du projet et dossier du 8 novembre 2026.
+taches:
+  - id: courrier_cph
+    nom: Courrier d'accompagnement au conseil de prud'hommes
+    entree: email_entrant + dossier
+    sortie: brouillon_docx
+    frequence: plusieurs_par_semaine
+    source: audit
+  - id: courrier_confrere
+    nom: Courrier à l'avocat adverse
+    entree: email_entrant
+    sortie: brouillon_docx
+    frequence: plusieurs_par_semaine
+    source: audit
+  - id: lettre_constitution
+    nom: Lettre de constitution
+    entree: dossier
+    sortie: brouillon_docx
+    frequence: par_dossier
+    source: audit
+  - id: tampon_numerotation
+    nom: Tamponnage et numérotation des pièces
+    entree: pieces_pdf
+    sortie: pdf_numerote
+    frequence: par_dossier
+    source: audit
+  - id: renommage_pieces
+    nom: Renommage des pièces selon le format de la juridiction
+    entree: pieces
+    sortie: fichiers_renommes
+    frequence: par_dossier
+    source: audit
+  - id: bordereau
+    nom: Bordereau de pièces
+    entree: liste_pieces
+    sortie: bordereau_docx
+    frequence: par_dossier
+    source: decret_2026_683
+  - id: dates_agenda
+    nom: Dates d'audience et de délibéré dans l'agenda
+    entree: email_ou_convocation
+    sortie: evenement_agenda
+    frequence: par_audience
+    source: audit
+  - id: rappels
+    nom: Rappels J-30, J-7, J-1
+    entree: evenements_agenda
+    sortie: notifications
+    frequence: par_echeance
+    source: audit
+  - id: archivage
+    nom: Archivage des e-mails et pièces jointes
+    entree: emails_recus
+    sortie: dossier_client_classe
+    frequence: quotidien
+    source: audit
+  - id: checklist_closing
+    nom: Liste de contrôle de closing
+    entree: calendrier_transaction
+    sortie: tableau_actions
+    frequence: par_transaction
+    source: hypothese
+  - id: relance_pieces
+    nom: Relance des pièces manquantes
+    entree: liste_attendue_vs_recue
+    sortie: brouillon_relance
+    frequence: par_transaction
+    source: hypothese
+  - id: index_parties
+    nom: Index des parties pour vérification des conflits
+    entree: nouveau_dossier
+    sortie: fiche_parties
+    frequence: par_dossier
+    source: dossier_section_9

@@ -1,0 +1,8 @@
+# Avocate fictive. Données inventées.
+id: avocate_sociale_fictive
+nom: Avocate Fictive Sociale
+specialite: droit_social
+formule_appel: "Maître,"
+signature: "Avocate Fictive Sociale / Collaboratrice"
+ton: formel
+modeles: [modele_courrier_confrere.docx]

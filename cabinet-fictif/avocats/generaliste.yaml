@@ -1,0 +1,8 @@
+# Avocat fictif. Données inventées.
+id: avocat_generaliste_fictif
+nom: Avocat Fictif Généraliste
+specialite: generaliste
+formule_appel: "Maître,"
+signature: "Avocat Fictif Généraliste / Avocat"
+ton: formel
+modeles: []

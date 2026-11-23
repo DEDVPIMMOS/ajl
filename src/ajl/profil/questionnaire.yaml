@@ -1,0 +1,14 @@
+# Installation de l'avocat : dix questions à choix.
+questions:
+  - id: formule_appel
+    texte: Quelle formule d'appel utilisez-vous ?
+    choix: ["Maître,", "Cher confrère,", "Chère consœur,"]
+  - id: ton
+    texte: Quel ton privilégiez-vous ?
+    choix: [formel, très_formel]
+  - id: longueur
+    texte: Quelle longueur de courrier ?
+    choix: [court, moyen, détaillé]
+  - id: signature
+    texte: Quelle signature ?
+    choix: [nom_et_titre, nom_seul]

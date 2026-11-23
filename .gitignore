@@ -1,0 +1,8 @@
+.env
+*.env
+__pycache__/
+.venv/
+data/reel/
+*.pdf.clair
+*.docx.clair
+.DS_Store
