@@ -1,5 +1,41 @@
-"""Enchaîne : source -> pseudonymisation -> agent -> réinsertion -> destination (brouillon)."""
+"""Enchaîne : e-mail -> pseudonymisation -> agent -> réinsertion -> brouillon.
+
+Le pipeline ne sait pas envoyer quoi que ce soit : il s'arrête au brouillon.
+"""
+
+from pathlib import Path
+
+from ajl.adaptateurs.destination_brouillon import DestinationBrouillon
+from ajl.agents import courrier_cph
+from ajl.coeur.pseudonymisation import pseudonymiser
+from ajl.coeur.reinsertion import reinserer
+
+AGENTS = {
+    "courrier_cph": courrier_cph.preparer,
+}
 
 
-def executer(tache_id: str, entree: dict) -> None:
-    raise NotImplementedError("Pipeline à écrire.")
+def executer(tache_id: str, email: dict, profil: dict, sortie: Path, registre: list[str] | None = None) -> Path:
+    if tache_id not in AGENTS:
+        raise ValueError(f"Tâche non implémentée : {tache_id}")
+
+    # 1. Pseudonymisation : l'agent ne voit que le texte masqué.
+    # Tous les champs de texte sont masqués : corps, sujet, expéditeur, destinataire.
+    champs = ["sujet", "corps", "de", "a"]
+    table: dict[str, str] = {}
+    email_pseudo = dict(email)
+    for champ in champs:
+        if champ in email:
+            email_pseudo[champ], _ = pseudonymiser(email[champ], registre, table)
+
+    # 2. Agent : produit un brouillon avec des marqueurs.
+    brouillon_pseudo = AGENTS[tache_id](email_pseudo, profil)
+
+    # 3. Réinsertion locale, puis écriture du brouillon.
+    brouillon = reinserer(brouillon_pseudo, table)
+    destination = DestinationBrouillon(sortie)
+    return destination.creer_brouillon(
+        nom=f"{email['id']}_{tache_id}",
+        sujet=f"Brouillon — {email['sujet']}",
+        corps=brouillon,
+    )

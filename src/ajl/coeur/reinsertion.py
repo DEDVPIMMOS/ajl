@@ -2,4 +2,7 @@
 
 
 def reinserer(texte: str, table: dict[str, str]) -> str:
-    raise NotImplementedError("Réinsertion à écrire.")
+    # Les marqueurs les plus longs d'abord, pour éviter les remplacements partiels.
+    for marqueur in sorted(table, key=len, reverse=True):
+        texte = texte.replace(marqueur, table[marqueur])
+    return texte
